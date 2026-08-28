@@ -1,6 +1,14 @@
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
 
+# Functions
+def header(title):
+    print("=" * 50)
+    print(title.center(50))
+    print("=" * 50)
+    print()
+
+
 # TRAINING DATA
 # This data will be used to train the AI Decision Tree
 
@@ -39,12 +47,12 @@ data = {
     ]
 }
 
+
 # Turn the data into a Pandas DataFrame
 df = pd.DataFrame(data)
 
 
 # TRAIN THE AI
-
 
 # Features used by the AI to make its decision
 X = df[["Attendance", "Quiz", "Midterm", "Final Project"]]
@@ -61,13 +69,9 @@ model.fit(X, y)
 
 # WELCOME MESSAGE
 
-print("=" * 50)
-print("       STUDENT PERFORMANCE TRACKER")
-print("=" * 50)
-
+header("STUDENT PERFORMANCE TRACKER")
 print("Welcome to the Student Performance Tracker!")
-print("This program will help you track and analyze student performance data.")
-print()
+print("This program will help you track and analyze student performance data.\n")
 
 
 # GET STUDENT NAME
@@ -76,8 +80,7 @@ name = input("Enter Name: ")
 
 print()
 print("Hello, " + name + "!")
-print("Let's get started with tracking your performance.")
-print()
+print("Let's get started with tracking your performance. \n")
 
 
 # GET ATTENDANCE
@@ -95,8 +98,7 @@ attendance = 38 - absents
 att_percentage = (attendance / 38) * 100
 
 print(f"Your attendance is {attendance}/38")
-print(f"Your attendance percentage is {att_percentage:.2f}%")
-print()
+print(f"Your attendance percentage is {att_percentage:.2f}%\n")
 
 
 # GET QUIZ SCORE
@@ -184,11 +186,21 @@ while edit == "y":
     edit = input("\nEdit another input? (Y/N): ").lower()
 
 
+# WEIGHTED PERFORMANCE SCORE
+
+quiz_percentage = (quiz / 10) * 100
+
+weighted_score = (
+    (att_percentage * 0.10) +
+    (quiz_percentage * 0.20) +
+    (midterms * 0.30) +
+    (final_proj * 0.40)
+)
+
+
 # DISPLAY STUDENT INFORMATION
 
-print("\n" + "=" * 50)
-print("             STUDENT INFORMATION")
-print("=" * 50)
+header("STUDENT INFORMATION")
 
 print("Name:", name)
 print(f"Attendance: {attendance}/38")
@@ -196,6 +208,7 @@ print(f"Attendance Percentage: {att_percentage:.2f}%")
 print(f"Quiz Score: {quiz}/10")
 print(f"Midterm Score: {midterms}/100")
 print(f"Final Project Score: {final_proj}/100")
+print(f"Weighted Overall Score: {weighted_score:.2f}%")
 
 
 # AI PREDICTION
@@ -218,11 +231,10 @@ performance = prediction[0]
 
 # DISPLAY AI RESULT
 
-print("\n" + "=" * 50)
-print("              AI ANALYSIS")
-print("=" * 50)
+header("AI ANALYSIS")
 
 print("Student:", name)
+print("Weighted Overall Score:", f"{weighted_score:.2f}%")
 print("Predicted Performance:", performance)
 
 if performance == "Excellent":
@@ -230,9 +242,14 @@ if performance == "Excellent":
 
 elif performance == "Average":
     print("Your performance is average. There is room for improvement.")
-    
+
 elif performance == "At Risk":
     print("Your current performance places you at risk.")
     print("Consider improving your attendance and grades.")
+
+print("Disclaimer: AI predictions may be inaccurate.")
+print("Results are based on the available training data and may not")
+print("always accurately reflect actual student performance.")
+print("If the prediction is questionable, please blame the coders.")
 
 print("=" * 50)
