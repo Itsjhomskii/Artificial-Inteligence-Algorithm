@@ -1,7 +1,8 @@
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
 
-# this part is for the data used for ai to be trained to predict the level of the student based on the inputs given by the user
+# TRAINING DATA
+# This data will be used to train the AI Decision Tree
 
 data = {
     "Attendance": [38, 37, 36, 29, 25, 23, 15, 9, 4, 0],
@@ -11,59 +12,115 @@ data = {
     "Performance": [
         "Excellent",
         "Excellent",
+        "Excellent",
         "Average",
-        "Good",
+        "Average",
         "Poor",
         "Poor",
         "At Risk",
         "At Risk",
-        "At Risk",
+        "At Risk"
     ]
 }
 
+# Turn the data into a Pandas DataFrame
 df = pd.DataFrame(data)
 
-print ("Welcome to the Student Performance Tracker!")
-print ("This program will help you track and analyze student performance data.")
 
-# Inputs
+# TRAIN THE AI
+
+
+# Features used by the AI to make its decision
+X = df[["Attendance", "Quiz", "Midterm", "Final Project"]]
+
+# The answer the AI is trying to predict
+y = df["Performance"]
+
+# Create the Decision Tree
+model = DecisionTreeClassifier(random_state=42)
+
+# Train the AI using our data
+model.fit(X, y)
+
+
+# WELCOME MESSAGE
+
+print("=" * 50)
+print("       STUDENT PERFORMANCE TRACKER")
+print("=" * 50)
+
+print("Welcome to the Student Performance Tracker!")
+print("This program will help you track and analyze student performance data.")
+print()
+
+
+# GET STUDENT NAME
+
 name = input("Enter Name: ")
-print ("Hello, " + name + "! Let's get started with tracking your performance.")
-print ("We have a total of 38 sessions.")
-absents = (int(input("How many sessions have you missed? ")))
-if absents < 0 or absents > 38:
-    print ("Invalid number of absences. Please enter your total number of absences.")
-    absents = (int(input("Absents: ")))
+
+print()
+print("Hello, " + name + "!")
+print("Let's get started with tracking your performance.")
+print()
+
+
+# GET ATTENDANCE
+
+print("We have a total of 38 sessions.")
+
+absents = int(input("How many sessions have you missed? "))
+
+# Check if the number of absences is valid
+while absents < 0 or absents > 38:
+    print("Invalid number of absences.")
+    absents = int(input("Please enter a number between 0 and 38: "))
+
 attendance = 38 - absents
 att_percentage = (attendance / 38) * 100
-print ("Your attendance percentage is: " + f"{att_percentage:.2f}" + "%")
-print ("Now, let's move on to your grades.")
-print ("We had a quiz, a midterm, and a final project. Please enter your scores for each.")
-quiz = float(input("Quiz n/10: "))
-if quiz < 0 or quiz > 10:
-    print ("Invalid Quiz Score. Please enter your correct score.")
-    quiz = float(input("Quiz n/10: "))
-midterms = float(input("Midterm n/100: "))
-if midterms < 0 or midterms > 100:
-    print ("Invalid Midterm Score. Please enter your correct score.")
-    midterms = float(input("Midterm n/100: ")) 
-final_proj = float(input("Final Project n/100: "))
-if final_proj < 0 or final_proj > 100:
-    print ("Invalid Final Project Score. Please enter your correct score.")
-    final_proj = float(input("Final Project n/100: "))
+
+print(f"Your attendance is {attendance}/38")
+print(f"Your attendance percentage is {att_percentage:.2f}%")
+print()
 
 
-# outputs to show user
-print ("Name: " + name)
-print ("Attendance: " + str(attendance) + "/38")
-print ("Attendance Percentage: " + f"{att_percentage:.2f}" + "%")
-print ("Quiz Score: " + str(quiz) + "/10")
-print ("Midterm Score: " + str(midterms) + "/100")
-print ("Final Project Score: " + str(final_proj) + "/100")
-edit = input("Edit inputs? (Y/N): ").lower()
+# GET QUIZ SCORE
+
+print("Now, let's move on to your grades.")
+print("We had a quiz, a midterm, and a final project. Please enter your scores for each.")
+print("Please enter your scores.")
+
+quiz = float(input("Quiz score (0-10): "))
+
+while quiz < 0 or quiz > 10:
+    print("Invalid Quiz Score.")
+    quiz = float(input("Please enter a score between 0 and 10: "))
+
+
+# GET MIDTERM SCORE
+
+midterms = float(input("Midterm score (0-100): "))
+
+while midterms < 0 or midterms > 100:
+    print("Invalid Midterm Score.")
+    midterms = float(input("Please enter a score between 0 and 100: "))
+
+
+# GET FINAL PROJECT SCORE
+
+final_proj = float(input("Final Project score (0-100): "))
+
+while final_proj < 0 or final_proj > 100:
+    print("Invalid Final Project Score.")
+    final_proj = float(input("Please enter a score between 0 and 100: "))
+
+
+# EDIT INPUTS
+
+edit = input("\nWould you like to edit your inputs? (Y/N): ").lower()
 
 while edit == "y":
-    print("\nWhich score do you want to edit?")
+
+    print("\nWhich information would you like to edit?")
     print("1. Attendance")
     print("2. Quiz")
     print("3. Midterm")
@@ -71,20 +128,101 @@ while edit == "y":
 
     choice = input("Enter your choice: ")
 
+    # Edit attendance
     if choice == "1":
-        attendance = int(input("Enter new attendance: "))
+        attendance = int(input("Enter sessions attended (0-38): "))
+
+        while attendance < 0 or attendance > 38:
+            print("Invalid attendance.")
+            attendance = int(input("Enter a number between 0 and 38: "))
+
         att_percentage = (attendance / 38) * 100
 
+    # Edit quiz
     elif choice == "2":
-        quiz = float(input("Enter new quiz score: "))
+        quiz = float(input("Enter Quiz score (0-10): "))
 
+        while quiz < 0 or quiz > 10:
+            print("Invalid Quiz Score.")
+            quiz = float(input("Enter a score between 0 and 10: "))
+
+    # Edit midterm
     elif choice == "3":
-        midterms = float(input("Enter new midterm score: "))
+        midterms = float(input("Enter Midterm score (0-100): "))
 
+        while midterms < 0 or midterms > 100:
+            print("Invalid Midterm Score.")
+            midterms = float(input("Enter a score between 0 and 100: "))
+
+    # Edit final project
     elif choice == "4":
-        final_proj = float(input("Enter new final project score: "))
+        final_proj = float(input("Enter Final Project score (0-100): "))
+
+        while final_proj < 0 or final_proj > 100:
+            print("Invalid Final Project Score.")
+            final_proj = float(input("Enter a score between 0 and 100: "))
 
     else:
         print("Invalid choice.")
 
-    edit = input("\nEdit inputs? (Y/N): ").lower()
+    edit = input("\nEdit another input? (Y/N): ").lower()
+
+
+# DISPLAY STUDENT INFORMATION
+
+print("\n" + "=" * 50)
+print("             STUDENT INFORMATION")
+print("=" * 50)
+
+print("Name:", name)
+print(f"Attendance: {attendance}/38")
+print(f"Attendance Percentage: {att_percentage:.2f}%")
+print(f"Quiz Score: {quiz}/10")
+print(f"Midterm Score: {midterms}/100")
+print(f"Final Project Score: {final_proj}/100")
+
+
+# AI PREDICTION
+
+
+# Put the student's information into a DataFrame
+student_data = pd.DataFrame({
+    "Attendance": [attendance],
+    "Quiz": [quiz],
+    "Midterm": [midterms],
+    "Final Project": [final_proj]
+})
+
+# Ask the AI to predict the student's performance
+prediction = model.predict(student_data)
+
+# Get the predicted result
+performance = prediction[0]
+
+
+# DISPLAY AI RESULT
+
+print("\n" + "=" * 50)
+print("              AI ANALYSIS")
+print("=" * 50)
+
+print("Student:", name)
+print("Predicted Performance:", performance)
+
+if performance == "Excellent":
+    print("Great job! Your performance is excellent!")
+
+elif performance == "Good":
+    print("Good work! Keep maintaining your performance.")
+
+elif performance == "Average":
+    print("Your performance is average. There is room for improvement.")
+
+elif performance == "Poor":
+    print("Your performance needs improvement.")
+
+elif performance == "At Risk":
+    print("Your current performance places you at risk.")
+    print("Consider improving your attendance and grades.")
+
+print("=" * 50)
