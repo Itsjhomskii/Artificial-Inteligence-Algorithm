@@ -5,21 +5,37 @@ from sklearn.tree import DecisionTreeClassifier
 # This data will be used to train the AI Decision Tree
 
 data = {
-    "Attendance": [38, 37, 36, 29, 25, 23, 15, 9, 4, 0],
-    "Quiz": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
-    "Midterm": [100, 95, 90, 89, 85, 80, 79, 75, 70, 60],
-    "Final Project": [100, 95, 90, 89, 85, 80, 79, 75, 70, 60],
+
+    # 10 Normal Examples
+    "Attendance": [38, 37, 36, 29, 25, 23, 15, 9, 4, 0, 34, 32, 30, 35, 28, 20, 36, 27, 31, 24],
+
+    "Quiz": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 5, 8, 2, 9, 4, 6, 7, 3, 10],
+
+    "Midterm": [100, 95, 90, 89, 85, 80, 79, 75, 70, 60, 34, 50, 85, 30, 90, 45, 70, 78, 55, 65],
+
+    "Final Project": [100, 95, 90, 89, 85, 80, 79, 75, 70, 60, 100, 70, 60, 95, 50, 90, 80, 65, 85, 40],
+
     "Performance": [
         "Excellent",
         "Excellent",
         "Excellent",
+        "Excellent",
         "Average",
         "Average",
-        "Poor",
-        "Poor",
+        "Average",
         "At Risk",
         "At Risk",
-        "At Risk"
+        "At Risk",
+        "At Risk",
+        "Average",
+        "Good",
+        "At Risk",
+        "Average",
+        "Average",
+        "Good",
+        "Average",
+        "At Risk",
+        "Average"
     ]
 }
 
@@ -212,15 +228,9 @@ print("Predicted Performance:", performance)
 if performance == "Excellent":
     print("Great job! Your performance is excellent!")
 
-elif performance == "Good":
-    print("Good work! Keep maintaining your performance.")
-
 elif performance == "Average":
     print("Your performance is average. There is room for improvement.")
-
-elif performance == "Poor":
-    print("Your performance needs improvement.")
-
+    
 elif performance == "At Risk":
     print("Your current performance places you at risk.")
     print("Consider improving your attendance and grades.")
