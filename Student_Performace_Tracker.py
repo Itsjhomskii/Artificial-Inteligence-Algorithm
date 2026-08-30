@@ -1,5 +1,7 @@
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
+import tkinter as tk
+import customtkinter as ctk
 
 # Functions
 def header(title):
