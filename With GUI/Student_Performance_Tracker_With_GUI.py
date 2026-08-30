@@ -210,10 +210,10 @@ def main():
         Name: {get_name.get()}
         Attendance: {attendance}/38
         Attendance Percentage: {att_percentage:.2f}%
-       Quiz Score: {quiz_score}/10
-       Midterm Score: {midterm_score}/100
-       Final Project Score: {final_project_score}/100
-       Weighted Overall Score: {weighted_score:.2f}%
+        Quiz Score: {quiz_score}/10
+        Midterm Score: {midterm_score}/100
+        Final Project Score: {final_project_score}/100
+        Weighted Overall Score: {weighted_score:.2f}%
         """
         ctk.CTkLabel(results_frame, text=info_text, justify="left", font=("Arial", 11)).pack(pady=10)
 
