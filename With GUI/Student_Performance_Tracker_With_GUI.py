@@ -146,11 +146,11 @@ def main():
 
         # DISPLAY STUDENT INFORMATION
         info_text = f"""
-Name: {get_name.get()}
-Attendance: {attendance}/38 ({att_percentage:.2f}%)
-Quiz Score: {quiz_score}/10
-Midterm Score: {midterm_score}/100
-Final Project Score: {final_project_score}/100
+        Name: {get_name.get()}
+        Attendance: {attendance}/38 ({att_percentage:.2f}%)
+        Quiz Score: {quiz_score}/10
+        Midterm Score: {midterm_score}/100
+        Final Project Score: {final_project_score}/100
         """
         ctk.CTkLabel(edit_frame, text=info_text, justify="left", font=("Arial", 12)).pack(pady=20)
 
@@ -207,20 +207,20 @@ Final Project Score: {final_project_score}/100
         ctk.CTkLabel(results_frame, text="STUDENT INFORMATION", font=("Arial", 18, "bold")).pack(pady=10)
 
         info_text = f"""
-Name: {get_name.get()}
-Attendance: {attendance}/38
-Attendance Percentage: {att_percentage:.2f}%
-Quiz Score: {quiz_score}/10
-Midterm Score: {midterm_score}/100
-Final Project Score: {final_project_score}/100
-Weighted Overall Score: {weighted_score:.2f}%
+        Name: {get_name.get()}
+        Attendance: {attendance}/38
+        Attendance Percentage: {att_percentage:.2f}%
+       Quiz Score: {quiz_score}/10
+       Midterm Score: {midterm_score}/100
+       Final Project Score: {final_project_score}/100
+       Weighted Overall Score: {weighted_score:.2f}%
         """
         ctk.CTkLabel(results_frame, text=info_text, justify="left", font=("Arial", 11)).pack(pady=10)
 
         ctk.CTkLabel(results_frame, text="AI ANALYSIS", font=("Arial", 18, "bold")).pack(pady=10)
 
         prediction_text = f"""
-Predicted Performance: {prediction}
+        Predicted Performance: {prediction}
         """
         ctk.CTkLabel(results_frame, text=prediction_text, justify="left", font=("Arial", 12, "bold")).pack(pady=10)
 
@@ -236,9 +236,9 @@ Predicted Performance: {prediction}
         ctk.CTkLabel(results_frame, text=message, justify="center", font=("Arial", 11), text_color="yellow").pack(pady=10)
 
         disclaimer_text = """
-Disclaimer: AI predictions may be inaccurate.
-Results are based on the available training data and may not
-always accurately reflect actual student performance.
+        Disclaimer: AI predictions may be inaccurate.
+        Results are based on the available training data and may not
+        always accurately reflect actual student performance.
         """
         ctk.CTkLabel(results_frame, text=disclaimer_text, justify="center", font=("Arial", 9), text_color="gray").pack(pady=20)
 
